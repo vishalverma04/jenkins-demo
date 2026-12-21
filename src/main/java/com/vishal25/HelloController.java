@@ -24,6 +24,7 @@ public class HelloController {
         Map<String,String> map=new HashMap<>();
         map.put("name","vishal");
         map.put("age","23");
+        map.put("study","btech");
 
         return map;
     }
