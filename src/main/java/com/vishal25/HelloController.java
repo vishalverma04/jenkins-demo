@@ -25,6 +25,7 @@ public class HelloController {
         map.put("name","vishal");
         map.put("age","23");
         map.put("study","btech");
+        map.put("clg","nitkkr");
 
         return map;
     }
