@@ -15,6 +15,19 @@ pipeline {
         )
     }
 
+    parameters {
+        booleanParam(
+            name: 'RUN_TESTS',
+            defaultValue: true,
+            description: 'Execute unit tests'
+        )
+    }
+
+    environment {
+        APP_NAME = 'jenkins-demo'
+        APP_VERSION = "1.0.${BUILD_NUMBER}"
+    }
+
     stages {
 
         stage('Checkout') {
@@ -38,6 +51,12 @@ pipeline {
         }
 
         stage('Test') {
+            when {
+                expression {
+                    return params.RUN_TESTS
+                }
+            }
+
             steps {
                 sh './mvnw test'
             }
@@ -46,6 +65,9 @@ pipeline {
         stage('Package') {
             steps {
                 sh './mvnw package -DskipTests'
+
+                echo "Packaged ${env.APP_NAME}"
+                echo "Build version: ${env.APP_VERSION}"
             }
         }
 
