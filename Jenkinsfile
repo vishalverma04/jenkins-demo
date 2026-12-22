@@ -3,6 +3,16 @@ pipeline {
 
     options {
         skipDefaultCheckout()
+
+        timestamps()
+
+        disableConcurrentBuilds()
+
+        timeout(time: 10, unit: 'MINUTES')
+
+        buildDiscarder(
+            logRotator(numToKeepStr: '10')
+        )
     }
 
     stages {
