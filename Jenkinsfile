@@ -2,34 +2,14 @@ pipeline {
     agent any
 
     options {
-        skipDefaultCheckout()
-
         timestamps()
-
         disableConcurrentBuilds()
-
-        timeout(time: 10, unit: 'MINUTES')
-
-        buildDiscarder(
-            logRotator(numToKeepStr: '10')
-        )
-    }
-
-    parameters {
-        booleanParam(
-            name: 'RUN_TESTS',
-            defaultValue: true,
-            description: 'Execute unit tests'
-        )
-    }
-
-    environment {
-        APP_NAME = 'jenkins-demo'
-        APP_VERSION = "1.0.${BUILD_NUMBER}"
+        skipDefaultCheckout()
+        timeout(time: 15, unit: 'MINUTES')
+        buildDiscarder(logRotator(numToKeepStr: '10'))
     }
 
     stages {
-
         stage('Checkout') {
             steps {
                 checkout scm
@@ -37,37 +17,18 @@ pipeline {
             }
         }
 
-        stage('Environment') {
+        stage('Branch Information') {
             steps {
-                sh 'java -version'
-                sh './mvnw --version'
+                echo "Branch: ${env.BRANCH_NAME}"
+                echo "Commit: ${env.GIT_COMMIT}"
+                echo "PR ID: ${env.CHANGE_ID}"
+                echo "PR Target: ${env.CHANGE_TARGET}"
             }
         }
 
-        stage('Compile') {
+        stage('Build and Test') {
             steps {
-                sh './mvnw clean compile'
-            }
-        }
-
-        stage('Test') {
-            when {
-                expression {
-                    return params.RUN_TESTS
-                }
-            }
-
-            steps {
-                sh './mvnw test'
-            }
-        }
-
-        stage('Package') {
-            steps {
-                sh './mvnw package -DskipTests'
-
-                echo "Packaged ${env.APP_NAME}"
-                echo "Build version: ${env.APP_VERSION}"
+                sh './mvnw -B clean verify'
             }
         }
 
@@ -89,16 +50,8 @@ pipeline {
             )
         }
 
-        success {
-            echo 'CI Pipeline completed successfully'
-        }
-
-        failure {
-            echo 'CI Pipeline failed'
-        }
-
         cleanup {
-            echo 'Pipeline execution finished'
+            deleteDir()
         }
     }
 }
