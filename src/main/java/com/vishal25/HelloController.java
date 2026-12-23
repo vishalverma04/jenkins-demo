@@ -34,4 +34,10 @@ public class HelloController {
     public String hellojenkins() {
         return "Hello Jenkins Pipeline!";
     }
+
+
+    @GetMapping("/hellojen")
+    public String hellojen() {
+        return "Hello Jenkins Pipeline!";
+    }
 }
