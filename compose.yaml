@@ -1,0 +1,19 @@
+name: jenkins-learning
+
+services:
+  jenkins:
+    image: jenkins/jenkins:lts-jdk21
+    container_name: jenkins
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    volumes:
+      - jenkins_data:/var/jenkins_home
+
+    restart: unless-stopped
+
+volumes:
+  jenkins_data:
+    external: true
+    name: jenkins-learning_jenkins_data
