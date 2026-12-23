@@ -47,6 +47,6 @@ public class HelloController {
 
     @GetMapping("/change002")
     public String change002() {
-        return 123;
+        return "123";
     }
 }
