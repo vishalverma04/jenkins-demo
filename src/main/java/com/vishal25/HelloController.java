@@ -44,4 +44,9 @@ public class HelloController {
     public String change001() {
         return "change001";
     }
+
+    @GetMapping("/change002")
+    public String change002() {
+        return 123;
+    }
 }
