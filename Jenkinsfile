@@ -1,4 +1,4 @@
-@Library('company-ci') _
+@Library('company-ci@v1.0.0') _
 
 pipeline {
     agent {
