@@ -1,3 +1,5 @@
+@Library('company-ci') _
+
 pipeline {
     agent {
         label 'linux && java21'
@@ -22,7 +24,6 @@ pipeline {
         stage('Branch Information') {
             steps {
                 echo "Node: ${env.NODE_NAME}"
-                echo "Workspace: ${env.WORKSPACE}"
                 echo "Branch: ${env.BRANCH_NAME}"
                 echo "Commit: ${env.GIT_COMMIT}"
                 echo "PR ID: ${env.CHANGE_ID}"
@@ -32,28 +33,14 @@ pipeline {
 
         stage('Build and Test') {
             steps {
-                sh './mvnw -B clean verify'
-            }
-        }
-
-        stage('Archive') {
-            steps {
-                archiveArtifacts(
-                    artifacts: 'target/*.jar',
-                    fingerprint: true
+                buildJava(
+                    goals: 'clean verify'
                 )
             }
         }
     }
 
     post {
-        always {
-            junit(
-                testResults: 'target/surefire-reports/*.xml',
-                allowEmptyResults: true
-            )
-        }
-
         cleanup {
             deleteDir()
         }
