@@ -1,9 +1,11 @@
 pipeline {
-    agent any
+    agent {
+        label 'linux && java21'
+    }
 
     options {
         timestamps()
-        disableConcurrentBuilds()
+        disableConcurrentBuilds(abortPrevious: true)
         skipDefaultCheckout()
         timeout(time: 15, unit: 'MINUTES')
         buildDiscarder(logRotator(numToKeepStr: '10'))
@@ -19,7 +21,8 @@ pipeline {
 
         stage('Branch Information') {
             steps {
-                echo "msg: ----------   Hello ----------"
+                echo "Node: ${env.NODE_NAME}"
+                echo "Workspace: ${env.WORKSPACE}"
                 echo "Branch: ${env.BRANCH_NAME}"
                 echo "Commit: ${env.GIT_COMMIT}"
                 echo "PR ID: ${env.CHANGE_ID}"
