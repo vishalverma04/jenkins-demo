@@ -40,4 +40,11 @@ public class HelloController {
     public String hellojen() {
         return "Hello Jenkins Pipeline!";
     }
+
+
+    @GetMapping("/agentoff")
+    public String agentoff() {
+        return "Hello Jenkins agentoff!";
+    }
+
 }
