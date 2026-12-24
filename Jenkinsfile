@@ -21,21 +21,9 @@ pipeline {
             }
         }
 
-        stage('Branch Information') {
+        stage('Java CI') {
             steps {
-                echo "Node: ${env.NODE_NAME}"
-                echo "Branch: ${env.BRANCH_NAME}"
-                echo "Commit: ${env.GIT_COMMIT}"
-                echo "PR ID: ${env.CHANGE_ID}"
-                echo "PR Target: ${env.CHANGE_TARGET}"
-            }
-        }
-
-        stage('Build and Test') {
-            steps {
-                buildJava(
-                    goals: 'clean verify'
-                )
+                javaCI()
             }
         }
     }
